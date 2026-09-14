@@ -1405,7 +1405,7 @@
         },
         "mobileMode": {
           "label": "Modo Móvel (correção/solução alternativa)",
-          "description": "O Stremio faz apenas 1 requisição para legendas e a armazena em cache, então legendas no Android não podem ser parcialmente entregues. O Modo Móvel retém requisições de tradução e envia a legenda final apenas quando pronta. Use isso se estiver assistindo no Android/iOS. Sem traduções parciais, sem mensagens de carregamento. Pode congelar o stream até que a tradução esteja pronta. Flash-lite recomendado. Aguarde 1-3 min, se não carregar automaticamente alterne legendas para frente e para trás para carregar a tradução."
+          "description": "Otimizado para reprodutores móveis e alternativos (Nuvio, Android, iOS). Retém as requisições de tradução e entrega a legenda final diretamente com verificação sub-segundo e coalescência de requisições, evitando mensagens temporárias. Modelos Flash-Lite recomendados para reprodução instantânea."
         },
         "excludeHearingImpaired": {
           "label": "Ocultar legendas SDH/HI",

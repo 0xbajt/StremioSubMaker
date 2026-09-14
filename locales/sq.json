@@ -1405,7 +1405,7 @@
         },
         "mobileMode": {
           "label": "Mënyra Celulare (zgjidhje/ndreqje)",
-          "description": "Stremio bën vetëm 1 kërkesë për titra dhe e ruan atë në memorie, kështu që titrat në Android nuk mund të dërgohen pjesërisht. Mënyra Celulare mban kërkesat e përkthimit dhe dërgon titrin përfundimtar vetëm kur të jetë gati. Përdoreni këtë nëse po shikoni në Android/iOS. Nuk ka përkthime të pjesshme, as mesazhe ngarkimi."
+          "description": "Optimizuar për luajtësit celularë dhe alternativë (Nuvio, Android, iOS). Mban kërkesat e përkthimit dhe dërgon drejtpërdrejt titrin e përfunduar me kontroll nën-sekondar dhe bashkim kërkesash, duke shmangur mesazhet e përkohshme. Modeli Flash-Lite rekomandohet për luajtje të menjëhershme."
         },
         "excludeHearingImpaired": {
           "label": "Fshih titrat për personat me dëgjim të kufizuar (SDH)",

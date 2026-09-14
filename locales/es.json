@@ -1405,7 +1405,7 @@
         },
         "mobileMode": {
           "label": "Modo móvil (arreglo/mitigación)",
-          "description": "Stremio hace solo 1 petición y la cachea, así que en Android no se pueden entregar subtítulos parciales. Modo móvil retiene la traducción y envía el subtítulo final cuando esté listo. Úsalo si ves en Android/iOS. Sin traducciones parciales ni mensajes de carga. Puede congelar el stream hasta que esté listo. Flash-lite recomendado. Espera 1-3 min; si no carga, cambia de subtítulo y vuelve."
+          "description": "Optimizado para reproductores móviles y alternativos (Nuvio, Android, iOS). Retiene las solicitudes de traducción y devuelve el subtítulo final directamente con sondeo sub-segundo y coalescencia de peticiones, evitando mensajes de carga. Se recomienda Flash-Lite para reproducción instantánea."
         },
         "excludeHearingImpaired": {
           "label": "Ocultar subtítulos SDH/HI",

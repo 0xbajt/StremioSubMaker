@@ -1405,7 +1405,7 @@
         },
         "mobileMode": {
           "label": "Mobile Mode (fix/workaround)",
-          "description": "Stremio makes only 1 request for subtitles and caches it, so subtitles in Android can't be partially delivered. Mobile Mode holds translation requests and sends the final subtitle only when ready. Use this if you're watching on Android/iOS. No partial translations, no loading messages. Might freeze the stream until translation is ready. Flash-lite recommended. Wait 1-3 min, if it doesn't load automatically switch subtitles back and forth to load the translation."
+          "description": "Optimized for mobile & alternative players (Nuvio, Android, iOS). Holds translation requests and returns the finished subtitle directly with sub-second polling and request coalescing, avoiding placeholder messages. Flash-Lite models recommended for instant playback."
         },
         "excludeHearingImpaired": {
           "label": "Hide SDH/HI subtitles",

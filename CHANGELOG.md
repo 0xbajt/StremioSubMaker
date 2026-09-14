@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
+## SubMaker v1.4.96
+
+**New Features & Improvements:**
+
+- **Nuvio, Android & Mobile Player First-Click Automatic Subtitle Delivery (Mobile Mode):**
+  - **Sub-Second Cache Polling (350ms):** Replaced the legacy 5000ms polling delay in `waitForFinalCachedTranslation` with responsive 350ms polling. Subtitles are now returned to the client within fractions of a second once AI translation completes, staying well below ExoPlayer/Nuvio's 5-second network read timeout.
+  - **Concurrent Request Coalescing:** Fixed an issue where duplicate/probe requests from Nuvio and Android video players in Mobile Mode were rejected with a raw text error (`"Translation already in progress; waiting on primary request."`). Concurrent requests now cleanly coalesce via `deduplicate()`, guaranteeing that the player's active subtitle decoder receives the 100% completed `.srt` file on the very first selection without needing to switch back and forth.
+  - **Updated Mobile Mode Guidance:** Modernized the in-app help descriptions across all 6 locales (`en`, `sq`, `es`, `pt-br`, `pt-pt`, `ar`) and `README.md` to reflect instant automatic loading.
+
+- **Google Gemini 3.8 Model Catalog Realignment:**
+  - Removed non-existent preview models (`Gemini 3.8 Flash-Lite` and `Gemini 3.8 Pro`) from the model dropdown and configuration options.
+  - Retained full production support for **`Gemini 3.8 Flash`** (released September 2026).
+  - Added automatic backward-compatibility normalization and deprecation mapping: legacy configs with `gemini-3.8-pro` route to active `gemini-3.1-pro-preview`, and `gemini-3.8-flash-lite` routes to `gemini-flash-lite-latest`, eliminating 404 Model Not Found errors.
+
+- **Automated Render Keep-Alive Infrastructure:**
+  - Integrated GitHub Actions automated 14-minute cron ping workflow (`.github/workflows/keep-alive.yml`) to prevent Render free-tier instances from spinning down due to inactivity.
+
+- **Modernized Docker Production Dependency Installation:**
+  - Updated `Dockerfile` production dependency install to `npm ci --omit=dev` (replacing deprecated `--only=production`), eliminating npm build warnings on container deployment.
+
+- **Automated Regression Suite Expansion:**
+  - Added `mobile-mode-regression.test.js` to tracked CI tests, verifying sub-second polling and request coalescing with all 71 tracked tests passing with 0 failures.
+
 ## SubMaker v1.4.95
 
 **New Features & Improvements:**

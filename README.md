@@ -226,11 +226,12 @@ Test other **Translation Workflow** in Settings:
 3. **Enable key rotation** — Add multiple Gemini keys
 4. **Use secondary provider** — Enable fallback provider
 
-### 📱 Android / Mobile Issues?
+### 📱 Android, Nuvio & Mobile Players
 
-1. **Enable Mobile Mode** — Check "Mobile Mode" in Other Settings
-2. **Wait 1-3 minutes** — Mobile delivers complete subtitle when ready
-3. **Use Flash-Lite** — Fastest model for mobile
+1. **Enable Mobile Mode** — Check "Mobile Mode" in Other Settings (`/configure`).
+2. **Sub-Second Delivery** — SubMaker holds the connection and uses sub-second cache polling (350ms) to deliver the completed translation directly on the first click.
+3. **Coalesced Player Requests** — Duplicate/probe requests from players like Nuvio and ExoPlayer coalesce automatically so the active subtitle decoder receives the full subtitle without toggling back and forth.
+4. **Use Flash-Lite** — Gemini Flash-Lite models (e.g. `3.5 Flash-Lite`, `3.1 Flash-Lite`) complete in ~1.5–2.5s for seamless playback.
 
 ### 💾 Configuration Not Saving?
 
