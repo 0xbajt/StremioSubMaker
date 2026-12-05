@@ -21,6 +21,9 @@ function resolveGeminiModelDefaults(modelName) {
   if (name.includes('gemma')) {
     return { thinkingBudget: 0, temperature: 0.7 };
   }
+  if (name.includes('gemini-4')) {
+    return { thinkingBudget: -1, temperature: 0.5 };
+  }
   if (name.includes('pro')) {
     return { thinkingBudget: -1, temperature: 0.5 };
   }
@@ -184,7 +187,7 @@ class GeminiService {
     // JSON structured output mode (set by TranslationEngine when enabled)
     this.enableJsonOutput = advancedSettings.enableJsonOutput === true;
 
-    // Gemini 3.x thinkingLevel support (minimal, low, medium, high)
+    // Gemini 3.x / 4.x thinkingLevel support (minimal, low, medium, high, xhigh)
     this.thinkingLevel = advancedSettings.thinkingLevel || null;
     this.isCustomSamplingExplicitlySet = Boolean(
       advancedSettings.temperature !== undefined ||
@@ -203,26 +206,78 @@ class GeminiService {
   }
 
   /**
-   * Resolve the effective thinking effort level for Gemini 3.x models
+   * Check if the current model belongs to the Gemini 4.x family
+   */
+  isGemini4Family() {
+    const name = String(this.model || '').toLowerCase();
+    return name.startsWith('gemini-4') || name.includes('gemini-4.') || name.includes('gemini-4-');
+  }
+
+  /**
+   * Check if the current model uses the thinkingLevel API (Gemini 3.x and 4.x)
+   */
+  usesThinkingLevel() {
+    return this.isGemini3Family() || this.isGemini4Family();
+  }
+
+  /**
+   * Check if the model accepts thinkingLevel: 'minimal'
+   * Gemini 4.x, Gemini 3.8 Flash, and Pro models require at least 'low'
+   */
+  supportsMinimalThinkingLevel() {
+    const name = String(this.model || '').toLowerCase();
+    if (this.isGemini4Family()) return false;
+    if (name.includes('gemini-3.8') || name.includes('pro')) return false;
+    return true;
+  }
+
+  /**
+   * Check if the model accepts thinkingLevel: 'xhigh'
+   * Supported on Gemini 4 Hydrogen and Gemini 4 Neon (not Carbon)
+   */
+  supportsXHighThinkingLevel() {
+    const name = String(this.model || '').toLowerCase();
+    return name.includes('gemini-4-hydrogen') || name.includes('gemini-4-neon');
+  }
+
+  /**
+   * Resolve the effective thinking effort level for Gemini 3.x and 4.x models
    */
   getEffectiveThinkingLevel() {
     if (this.isGemmaModel) return null;
 
-    if (typeof this.thinkingLevel === 'string' && ['minimal', 'low', 'medium', 'high'].includes(this.thinkingLevel.toLowerCase())) {
-      return this.thinkingLevel.toLowerCase();
+    const clampLevel = (level) => {
+      if (level === 'minimal' && !this.supportsMinimalThinkingLevel()) {
+        return 'low';
+      }
+      if (level === 'xhigh' && !this.supportsXHighThinkingLevel()) {
+        return 'high';
+      }
+      return level;
+    };
+
+    if (typeof this.thinkingLevel === 'string') {
+      const normalizedLevel = this.thinkingLevel.trim().toLowerCase();
+      if (['minimal', 'low', 'medium', 'high', 'xhigh'].includes(normalizedLevel)) {
+        return clampLevel(normalizedLevel);
+      }
     }
 
     const budget = this.getEffectiveThinkingBudget();
     const modelName = String(this.model || '').toLowerCase();
 
-    // Map numeric budget or model defaults to 3.x thinking levels
+    // Map numeric budget or model defaults to 3.x / 4.x thinking levels
     if (budget === 0) {
-      return 'minimal';
+      return clampLevel('minimal');
     }
     if (budget === -1) {
+      if (this.isGemini4Family()) {
+        if (modelName.includes('neon')) return 'high';
+        return 'medium'; // Default for Carbon (official default) and Hydrogen (balanced for subtitles)
+      }
       if (modelName.includes('pro')) return 'high';
-      if (modelName.includes('lite')) return 'minimal';
-      return 'medium'; // Default for 3.5-flash and 3.x flash
+      if (modelName.includes('lite')) return clampLevel('minimal');
+      return 'medium'; // Default for 3.x flash
     }
     if (budget > 0 && budget <= 1024) {
       return 'low';
@@ -234,16 +289,19 @@ class GeminiService {
       return 'high';
     }
 
+    if (this.isGemini4Family()) {
+      return modelName.includes('neon') ? 'high' : 'medium';
+    }
     if (modelName.includes('pro')) return 'high';
-    if (modelName.includes('lite')) return 'minimal';
+    if (modelName.includes('lite')) return clampLevel('minimal');
     return 'medium';
   }
 
   /**
-   * Construct optimized generationConfig for Gemini API adhering to official 3.x best practices
+   * Construct optimized generationConfig for Gemini API adhering to official 3.x / 4.x best practices
    */
   buildGenerationConfig(estimatedOutputTokens, thinkingReserve = 0) {
-    const isGemini3 = this.isGemini3Family();
+    const usesThinkingLevel = this.usesThinkingLevel();
     const thinkingBudget = this.getEffectiveThinkingBudget();
 
     const config = {
@@ -251,20 +309,26 @@ class GeminiService {
     };
 
     // Sampling parameters:
-    // For Gemini 3.x, Google strongly recommends omitting temperature, topP, topK unless explicitly customized.
-    if (!isGemini3 || this.isCustomSamplingExplicitlySet) {
+    // For Gemini 3.x / 4.x, Google strongly recommends omitting temperature, topP, topK unless explicitly customized.
+    if (!usesThinkingLevel || this.isCustomSamplingExplicitlySet) {
       if (this.temperature !== undefined) config.temperature = this.temperature;
       if (this.topK !== undefined) config.topK = this.topK;
       if (this.topP !== undefined) config.topP = this.topP;
     }
 
-    // JSON structured output mode (incompatible with thinking)
-    if (this.enableJsonOutput && (isGemini3 ? this.getEffectiveThinkingLevel() === 'minimal' : thinkingBudget === 0)) {
+    // JSON structured output mode
+    // Legacy Gemini 2.x/3.x disables JSON MIME type when thinking is active;
+    // Gemini 4 models support structured outputs natively alongside thinking.
+    if (this.enableJsonOutput && (
+      this.isGemini4Family()
+        ? true
+        : (usesThinkingLevel ? this.getEffectiveThinkingLevel() === 'minimal' : thinkingBudget === 0)
+    )) {
       config.responseMimeType = 'application/json';
     }
 
     // Thinking Configuration
-    if (isGemini3) {
+    if (usesThinkingLevel) {
       const level = this.getEffectiveThinkingLevel();
       if (level) {
         config.thinkingConfig = {
@@ -359,10 +423,10 @@ class GeminiService {
       // Fallback heuristics by model family if not provided
       if (!limits.outputTokenLimit) {
         const modelName = String(this.model).toLowerCase();
-        // Gemini 2.0 models have 8k output, 2.5 and 3.x models have 65k output
+        // Gemini 2.0 models have 8k output, 2.5, 3.x, and 4.x models have 65k output
         if (modelName.includes('2.0') || modelName.includes('-flash-001') || modelName.includes('-flash-lite-001')) {
           limits.outputTokenLimit = 8192;
-        } else if (modelName.includes('2.5') || modelName.includes('3.') || modelName.includes('3-') || modelName.includes('flash-latest') || modelName.includes('flash-lite-latest')) {
+        } else if (modelName.includes('2.5') || modelName.includes('3.') || modelName.includes('3-') || modelName.includes('gemini-4') || modelName.includes('flash-latest') || modelName.includes('flash-lite-latest')) {
           limits.outputTokenLimit = 65536;
         } else {
           // Unknown model - use conservative 8k limit for safety
@@ -386,7 +450,7 @@ class GeminiService {
       const modelName = String(this.model).toLowerCase();
       const limits = {
         inputTokenLimit: undefined,
-        outputTokenLimit: (modelName.includes('2.5') || modelName.includes('3.') || modelName.includes('3-') || modelName.includes('flash-latest') || modelName.includes('flash-lite-latest')) ? 65536 : 8192
+        outputTokenLimit: (modelName.includes('2.5') || modelName.includes('3.') || modelName.includes('3-') || modelName.includes('gemini-4') || modelName.includes('flash-latest') || modelName.includes('flash-lite-latest')) ? 65536 : 8192
       };
       log.debug(() => `[Gemini] Fallback limits for ${this.model}: ${limits.outputTokenLimit} output tokens`);
       this._modelLimits = limits;

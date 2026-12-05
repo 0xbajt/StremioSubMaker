@@ -39,6 +39,9 @@
     const POPULAR_LANG_CODES = [];
 
     const QUICK_SETUP_MODEL_LABEL_FALLBACKS = {
+        'gemini-4-hydrogen': 'Gemini 4 Hydrogen',
+        'gemini-4-neon': 'Gemini 4 Neon',
+        'gemini-4-carbon': 'Gemini 4 Carbon',
         'gemini-3.8-flash': 'Gemini 3.8 Flash',
         'gemini-3.7-flash': 'Gemini 3.7 Flash',
         'gemini-3.6-flash': 'Gemini 3.6 Flash',
@@ -197,6 +200,9 @@
         }
 
         switch (normalizedModel) {
+            case 'gemini-4-hydrogen':
+            case 'gemini-4-neon':
+            case 'gemini-4-carbon':
             case 'gemini-3.8-flash':
             case 'gemini-3.7-flash':
             case 'gemini-3.6-flash':

@@ -219,17 +219,26 @@ const DEFAULT_GEMINI_MODEL = 'gemini-flash-lite-latest';
 
 function normalizeGeminiModelName(modelName) {
   let normalized = typeof modelName === 'string' ? modelName.trim() : '';
+  if (normalized === 'gemini-4-argon') {
+    return 'gemini-4-carbon';
+  }
   if (normalized === `${GEMINI_31_FLASH_LITE_MODEL}-preview`) {
     return GEMINI_31_FLASH_LITE_MODEL;
   }
-  if (normalized === 'gemini-3-flash-preview') {
-    return 'gemini-3.7-flash';
+  if (normalized === 'gemini-3-flash-preview' || normalized === 'gemini-3.7-flash') {
+    return 'gemini-3.8-flash';
   }
-  if (normalized === 'gemini-3-pro-preview' || normalized === 'gemini-2.5-pro-preview-05-06' || normalized === 'gemini-2.5-pro' || normalized === 'gemini-3.8-pro') {
-    return 'gemini-3.1-pro-preview';
+  if (normalized === 'gemini-3.5-flash') {
+    return 'gemini-3.6-flash';
   }
-  if (normalized === 'gemini-2.5-flash-preview-09-2025') {
-    return 'gemini-2.5-flash';
+  if (normalized === 'gemini-2.5-pro-preview-05-06' || normalized === 'gemini-2.5-pro') {
+    return 'gemini-3.8-flash';
+  }
+  if (normalized === 'gemini-3-pro-preview' || normalized === 'gemini-3.8-pro') {
+    return 'gemini-4-hydrogen';
+  }
+  if (normalized === 'gemini-2.5-flash-preview-09-2025' || normalized === 'gemini-2.5-flash') {
+    return 'gemini-3.5-flash-lite';
   }
   if (normalized === 'gemini-2.5-flash-lite-preview-09-2025' || normalized === 'gemini-2.5-flash-lite-09-2025') {
     return 'gemini-2.5-flash-lite';
@@ -256,6 +265,7 @@ const DEPRECATED_MODEL_NAMES = [
   'gemini-2.5-flash-lite-09-2025',
   'gemini-2.5-flash-lite-preview-09-2025',
   'gemini-2.5-flash-preview-09-2025',
+  'gemini-2.5-flash',
   'gemini-2.5-flash-latest',
   'gemini-pro-latest',
   'gemini-2.5-pro-latest',
@@ -263,8 +273,11 @@ const DEPRECATED_MODEL_NAMES = [
   'gemini-2.5-pro',
   'gemini-3-flash-preview',
   'gemini-3-pro-preview',
+  'gemini-3.5-flash',
+  'gemini-3.7-flash',
   'gemini-3.8-flash-lite',
   'gemini-3.8-pro',
+  'gemini-4-argon',
   GEMINI_FLASH_LATEST_MODEL
 ];
 
@@ -1145,23 +1158,35 @@ function encodeConfig(config) {
  * Each model has its own optimal settings for thinking and temperature
  */
 const MODEL_SPECIFIC_DEFAULTS = {
+  'gemini-4-hydrogen': {
+    thinkingBudget: -1,     // Dynamic thinking (medium effort level)
+    temperature: 0.5        // Lower temperature for consistency
+  },
+  'gemini-4-neon': {
+    thinkingBudget: -1,     // Dynamic thinking (high effort level)
+    temperature: 0.5        // Lower temperature for consistency
+  },
+  'gemini-4-carbon': {
+    thinkingBudget: -1,     // Dynamic thinking (medium effort level)
+    temperature: 0.5        // Lower temperature for consistency
+  },
   'gemini-3.8-flash': {
     thinkingBudget: -1,     // Dynamic thinking
     temperature: 0.5        // Lower temperature for consistency
+  },
+  'gemma-4-31b-it': {
+    thinkingBudget: 0,      // Gemma models don't support thinkingConfig
+    temperature: 0.7        // Balanced temperature for Gemma
+  },
+  'gemma-4-26b-a4b-it': {
+    thinkingBudget: 0,      // Gemma models don't support thinkingConfig
+    temperature: 0.7        // Balanced temperature for Gemma
   },
   'gemma-3-27b-it': {
     thinkingBudget: 0,      // Gemma models don't support thinking
     temperature: 0.7        // Balanced temperature for Gemma
   },
-  'gemini-3.7-flash': {
-    thinkingBudget: -1,     // Dynamic thinking
-    temperature: 0.5        // Lower temperature for consistency
-  },
   'gemini-3.6-flash': {
-    thinkingBudget: -1,     // Dynamic thinking
-    temperature: 0.5        // Lower temperature for consistency
-  },
-  'gemini-3.5-flash': {
     thinkingBudget: -1,     // Dynamic thinking
     temperature: 0.5        // Lower temperature for consistency
   },
@@ -1175,10 +1200,6 @@ const MODEL_SPECIFIC_DEFAULTS = {
   },
   'gemini-3.1-pro-preview': {
     thinkingBudget: -1,     // Dynamic thinking (high effort level)
-    temperature: 0.5        // Lower temperature for consistency
-  },
-  'gemini-2.5-flash': {
-    thinkingBudget: -1,     // Dynamic thinking for flash model
     temperature: 0.5        // Lower temperature for consistency
   },
   'gemini-2.5-flash-lite': {

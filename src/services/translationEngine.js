@@ -113,6 +113,11 @@ function getBatchSizeForModel(model) {
   // Model-specific batch sizes (hardcoded, safe from client manipulation)
   const modelStr = String(model || '').toLowerCase();
 
+  // Gemini 4 models: 1M context window, balanced batch size with thinking enabled
+  if (modelStr.includes('gemini-4')) {
+    return 250;
+  }
+
   // Gemini 3.0 Flash: Large context window, higher batch size for throughput
   if (modelStr.includes('gemini-3-flash')) {
     return 400;

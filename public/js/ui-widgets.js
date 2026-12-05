@@ -7,7 +7,9 @@
         if (!modelSelect || !warningDiv) return;
 
         function updateWarning() {
-            warningDiv.style.display = (modelSelect.value && modelSelect.value.includes('pro')) ? 'block' : 'none';
+            var value = String(modelSelect.value || '').toLowerCase();
+            var isPaidOrRateLimited = value.includes('pro') || value.includes('gemini-4-neon') || value.includes('gemini-4-carbon');
+            warningDiv.style.display = isPaidOrRateLimited ? 'block' : 'none';
         }
 
         modelSelect.addEventListener('change', updateWarning);

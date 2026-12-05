@@ -152,31 +152,47 @@ test('getGeminiErrorMessage correctly extracts message from string or object', (
   );
 });
 
-test('Gemini models normalization and defaults support all new Gemini 3.x and active models', () => {
+test('Gemini models normalization and defaults support Gemini 4, Gemini 3.x, and active models', () => {
   const { normalizeGeminiModelName, getModelSpecificDefaults, DEPRECATED_MODEL_NAMES } = require('../utils/config');
 
-  // Check normalization of preview/legacy names to current active models
+  // Check normalization of deprecated / auto-routed / preview names to active successors
+  assert.equal(normalizeGeminiModelName('gemini-4-argon'), 'gemini-4-carbon');
   assert.equal(normalizeGeminiModelName('gemini-3.1-flash-lite-preview'), 'gemini-3.1-flash-lite');
-  assert.equal(normalizeGeminiModelName('gemini-3-flash-preview'), 'gemini-3.7-flash');
-  assert.equal(normalizeGeminiModelName('gemini-3-pro-preview'), 'gemini-3.1-pro-preview');
-  assert.equal(normalizeGeminiModelName('gemini-2.5-pro'), 'gemini-3.1-pro-preview');
-  assert.equal(normalizeGeminiModelName('gemini-2.5-pro-preview-05-06'), 'gemini-3.1-pro-preview');
-  assert.equal(normalizeGeminiModelName('gemini-2.5-flash-preview-09-2025'), 'gemini-2.5-flash');
+  assert.equal(normalizeGeminiModelName('gemini-3-flash-preview'), 'gemini-3.8-flash');
+  assert.equal(normalizeGeminiModelName('gemini-3.7-flash'), 'gemini-3.8-flash');
+  assert.equal(normalizeGeminiModelName('gemini-3.5-flash'), 'gemini-3.6-flash');
+  assert.equal(normalizeGeminiModelName('gemini-3-pro-preview'), 'gemini-4-hydrogen');
+  assert.equal(normalizeGeminiModelName('gemini-3.8-pro'), 'gemini-4-hydrogen');
+  assert.equal(normalizeGeminiModelName('gemini-2.5-pro'), 'gemini-3.8-flash');
+  assert.equal(normalizeGeminiModelName('gemini-2.5-pro-preview-05-06'), 'gemini-3.8-flash');
+  assert.equal(normalizeGeminiModelName('gemini-2.5-flash'), 'gemini-3.5-flash-lite');
+  assert.equal(normalizeGeminiModelName('gemini-2.5-flash-preview-09-2025'), 'gemini-3.5-flash-lite');
   assert.equal(normalizeGeminiModelName('gemini-flash-latest'), 'gemini-flash-lite-latest');
 
   // Check active models retain their names
+  assert.equal(normalizeGeminiModelName('gemini-4-hydrogen'), 'gemini-4-hydrogen');
+  assert.equal(normalizeGeminiModelName('gemini-4-neon'), 'gemini-4-neon');
+  assert.equal(normalizeGeminiModelName('gemini-4-carbon'), 'gemini-4-carbon');
   assert.equal(normalizeGeminiModelName('gemini-3.8-flash'), 'gemini-3.8-flash');
-  assert.equal(normalizeGeminiModelName('gemini-3.8-pro'), 'gemini-3.1-pro-preview');
-  assert.equal(normalizeGeminiModelName('gemini-3.7-flash'), 'gemini-3.7-flash');
   assert.equal(normalizeGeminiModelName('gemini-3.6-flash'), 'gemini-3.6-flash');
-  assert.equal(normalizeGeminiModelName('gemini-3.5-flash'), 'gemini-3.5-flash');
   assert.equal(normalizeGeminiModelName('gemini-3.5-flash-lite'), 'gemini-3.5-flash-lite');
   assert.equal(normalizeGeminiModelName('gemini-3.1-flash-lite'), 'gemini-3.1-flash-lite');
   assert.equal(normalizeGeminiModelName('gemini-3.1-pro-preview'), 'gemini-3.1-pro-preview');
-  assert.equal(normalizeGeminiModelName('gemini-2.5-flash'), 'gemini-2.5-flash');
   assert.equal(normalizeGeminiModelName('gemini-2.5-flash-lite'), 'gemini-2.5-flash-lite');
 
   // Check model-specific defaults
+  for (const g4Model of ['gemini-4-hydrogen', 'gemini-4-neon', 'gemini-4-carbon', 'gemini-4-argon']) {
+    const g4Defaults = getModelSpecificDefaults(g4Model);
+    assert.equal(g4Defaults.thinkingBudget, -1);
+    assert.equal(g4Defaults.temperature, 0.5);
+  }
+
+  for (const gemma4Model of ['gemma-4-31b-it', 'gemma-4-26b-a4b-it']) {
+    const gemma4Defaults = getModelSpecificDefaults(gemma4Model);
+    assert.equal(gemma4Defaults.thinkingBudget, 0);
+    assert.equal(gemma4Defaults.temperature, 0.7);
+  }
+
   const flash38Defaults = getModelSpecificDefaults('gemini-3.8-flash');
   assert.equal(flash38Defaults.thinkingBudget, -1);
   assert.equal(flash38Defaults.temperature, 0.5);
@@ -201,16 +217,20 @@ test('Gemini models normalization and defaults support all new Gemini 3.x and ac
   assert.equal(pro31Defaults.thinkingBudget, -1);
   assert.equal(pro31Defaults.temperature, 0.5);
 
-  // Check deprecated models list includes 1.5, 2.0, and retired preview slugs
+  // Check deprecated models list includes 1.5, 2.0, 2.5 Flash/Pro, retired previews, and Argon
   assert.ok(DEPRECATED_MODEL_NAMES.includes('gemini-1.5-flash'));
   assert.ok(DEPRECATED_MODEL_NAMES.includes('gemini-1.5-pro'));
   assert.ok(DEPRECATED_MODEL_NAMES.includes('gemini-2.0-flash'));
   assert.ok(DEPRECATED_MODEL_NAMES.includes('gemini-2.0-flash-exp'));
+  assert.ok(DEPRECATED_MODEL_NAMES.includes('gemini-2.5-flash'));
   assert.ok(DEPRECATED_MODEL_NAMES.includes('gemini-2.5-pro'));
   assert.ok(DEPRECATED_MODEL_NAMES.includes('gemini-3-flash-preview'));
   assert.ok(DEPRECATED_MODEL_NAMES.includes('gemini-3-pro-preview'));
+  assert.ok(DEPRECATED_MODEL_NAMES.includes('gemini-3.5-flash'));
+  assert.ok(DEPRECATED_MODEL_NAMES.includes('gemini-3.7-flash'));
   assert.ok(DEPRECATED_MODEL_NAMES.includes('gemini-3.8-flash-lite'));
   assert.ok(DEPRECATED_MODEL_NAMES.includes('gemini-3.8-pro'));
+  assert.ok(DEPRECATED_MODEL_NAMES.includes('gemini-4-argon'));
 });
 
 test('parseRedisUrl correctly parses rediss:// and redis:// connection strings', () => {
@@ -279,5 +299,44 @@ test('GeminiService formats generationConfig adhering to official Gemini 3.x par
   assert.equal(legacyConfig25.temperature, 0.5);
   assert.equal(legacyConfig25.topK, 40);
   assert.equal(legacyConfig25.topP, 0.95);
+
+  // 6. Gemini 3.8 Flash clamps 'minimal' / budget 0 to 'low' (API rejects 'minimal')
+  const flash38Zero = new GeminiService('test-key', 'gemini-3.8-flash', {
+    thinkingBudget: 0
+  });
+  assert.deepEqual(flash38Zero.buildGenerationConfig(16384).thinkingConfig, { thinkingLevel: 'low' });
+
+  const flash38Min = new GeminiService('test-key', 'gemini-3.8-flash', {
+    thinkingLevel: 'minimal'
+  });
+  assert.deepEqual(flash38Min.buildGenerationConfig(16384).thinkingConfig, { thinkingLevel: 'low' });
+
+  // 7. Gemini 4 Hydrogen, Neon, Carbon: use thinkingLevel, omit default sampling, clamp unsupported levels
+  const hydrogen = new GeminiService('test-key', 'gemini-4-hydrogen');
+  const hydrogenCfg = hydrogen.buildGenerationConfig(32768);
+  assert.deepEqual(hydrogenCfg.thinkingConfig, { thinkingLevel: 'medium' });
+  assert.equal(hydrogenCfg.temperature, undefined);
+  assert.equal(hydrogenCfg.topK, undefined);
+  assert.equal(hydrogenCfg.topP, undefined);
+
+  const neon = new GeminiService('test-key', 'gemini-4-neon', {
+    thinkingLevel: 'xhigh',
+    enableJsonOutput: true
+  });
+  const neonCfg = neon.buildGenerationConfig(32768);
+  assert.deepEqual(neonCfg.thinkingConfig, { thinkingLevel: 'xhigh' });
+  assert.equal(neonCfg.responseMimeType, 'application/json');
+
+  const carbonXHigh = new GeminiService('test-key', 'gemini-4-carbon', {
+    thinkingLevel: 'xhigh'
+  });
+  // Carbon supports low, medium, high (clamps xhigh -> high)
+  assert.deepEqual(carbonXHigh.buildGenerationConfig(32768).thinkingConfig, { thinkingLevel: 'high' });
+
+  const hydrogenZero = new GeminiService('test-key', 'gemini-4-hydrogen', {
+    thinkingBudget: 0
+  });
+  // Gemini 4 does not support 'minimal' (clamps 0 -> low)
+  assert.deepEqual(hydrogenZero.buildGenerationConfig(32768).thinkingConfig, { thinkingLevel: 'low' });
 });
 
