@@ -1241,7 +1241,7 @@
           "betaTitle": "⚡ 2.5 Pro usage is still in Beta.",
           "betaAdvice": "If you have translation problems, use Flash-Lite.",
           "rateWarningTitle": "⚠️ Free Tier Limitation:",
-          "rateWarningBody": "If using a free API key, Gemini 2.5 Pro may trigger rate limits (HTTP 429). You'll likely only be able to translate one subtitle at a time."
+          "rateWarningBody": "If using a free API key, Gemini Pro and paid-tier Gemini 4 models (Neon/Carbon) require billing or may trigger rate limits (HTTP 429). For free keys, use Gemini 3.5 Flash-Lite, Gemini 3.8 Flash, or Gemini 4 Hydrogen."
         },
         "keyRotation": {
           "label": "Enable Gemini API key rotation",
@@ -1441,20 +1441,20 @@
         "cacheNoteSuffix": "to ensure your experimental translations don't pollute the shared database.",
         "model": {
           "label": "Translation Model Override",
-          "description": "Override the default model. Leave empty to use system default (Gemini 3.5 Flash / Gemini 3.1 Flash-Lite).",
+          "description": "Override the default model. Leave empty to use system default (Gemini 3.5 Flash-Lite / Gemini 3.8 Flash / Gemini 4).",
           "default": "Use Default Model"
         },
         "thinking": {
           "label": "Thinking Effort (Reasoning Level)",
-          "description": "-1 = Dynamic / Medium (3.5 Flash default), 0 = Minimal / Disabled (Lite default), or custom effort (Low / Medium / High)."
+          "description": "-1 = Dynamic / Medium (Gemini 4 & Flash default), 0 = Minimal / Low (Lite default), or custom effort (Low / Medium / High)."
         },
         "temperature": {
           "label": "Temperature (Creativity)",
-          "description": "Controls randomness (0.0-2.0). For Gemini 3.x models, sampling is automatically optimized by Google and applied only if customized. Default: 0.8"
+          "description": "Controls randomness (0.0-2.0). For Gemini 3.x & 4 models, sampling is automatically optimized by Google and applied only if customized. Default: 0.8"
         },
         "topP": {
           "label": "Top-P (Nucleus Sampling)",
-          "description": "Probability threshold (0.0-1.0). For Gemini 3.x models, sampling is automatically optimized by Google unless customized. Default: 0.95"
+          "description": "Probability threshold (0.0-1.0). For Gemini 3.x & 4 models, sampling is automatically optimized by Google unless customized. Default: 0.95"
         },
         "batchContext": {
           "label": "Enable Batch Context",
@@ -1618,7 +1618,7 @@
         },
         "thinking": {
           "label": "Thinking Effort (Reasoning Level)",
-          "helper": "-1 = Dynamic / Medium (3.5 Flash default), 0 = Minimal / Disabled (Lite default), or custom effort (Low / Medium / High)."
+          "helper": "-1 = Dynamic / Medium (Gemini 4 & Flash default), 0 = Minimal / Low (Lite default), or custom effort (Low / Medium / High)."
         },
         "temperature": {
           "label": "Temperature (Creativity)",

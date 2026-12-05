@@ -1241,7 +1241,7 @@
           "betaTitle": "⚡ Përdorimi i 2.5 Pro është ende në Beta.",
           "betaAdvice": "Nëse keni probleme me përkthimin, përdorni Flash-Lite.",
           "rateWarningTitle": "⚠️ Kufizimi i Planit Falas:",
-          "rateWarningBody": "Nëse përdorni një çelës API falas, Gemini 2.5 Pro mund të shkaktojë kufizime të shpejtësisë (HTTP 429). Me shumë mundësi do të mund të përktheni vetëm një titër në të njëjtën kohë."
+          "rateWarningBody": "Nëse përdorni një çelës API falas, modelet Gemini Pro dhe Gemini 4 me pagesë (Neon/Carbon) kërkojnë faturim ose mund të shkaktojnë kufizime (HTTP 429). Për çelësat falas, përdorni Gemini 3.5 Flash-Lite, Gemini 3.8 Flash ose Gemini 4 Hydrogen."
         },
         "keyRotation": {
           "label": "Aktivizo rrotullimin e çelësave Gemini API",
@@ -1446,11 +1446,11 @@
         },
         "thinking": {
           "label": "Niveli i Mendimit (Thinking Effort)",
-          "description": "-1 = Dinamik / Mesatar (parazgjedhje për 3.5/3.8 Flash), 0 = Minimal / Çaktivizuar."
+          "description": "-1 = Dinamik / Mesatar (parazgjedhje për Gemini 4 dhe Flash), 0 = Minimal / I ulët (parazgjedhje Lite)."
         },
         "temperature": {
           "label": "Temperatura (Krijimtaria)",
-          "description": "Kontrollon rastësinë (0.0-2.0). Për modelet Gemini 3.x, optimizohet automatikisht."
+          "description": "Kontrollon rastësinë (0.0-2.0). Për modelet Gemini 3.x dhe 4, optimizohet automatikisht."
         },
         "topP": {
           "label": "Top-P (Kampionimi Bërthamë)",
@@ -1618,7 +1618,7 @@
         },
         "thinking": {
           "label": "Thinking Effort (Reasoning Level)",
-          "helper": "-1 = Dynamic / Medium (3.5 Flash default), 0 = Minimal / Disabled (Lite default), or custom effort (Low / Medium / High)."
+          "helper": "-1 = Dynamic / Medium (Gemini 4 & Flash default), 0 = Minimal / Low (Lite default), or custom effort (Low / Medium / High)."
         },
         "temperature": {
           "label": "Temperature (Creativity)",

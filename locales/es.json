@@ -1241,7 +1241,7 @@
           "betaTitle": "⚡ 2.5 Pro usage is still in Beta.",
           "betaAdvice": "If you have translation problems, use Flash-Lite.",
           "rateWarningTitle": "⚠️ Free Tier Limitation:",
-          "rateWarningBody": "If using a free API key, Gemini 2.5 Pro may trigger rate limits (HTTP 429). You'll likely only be able to translate one subtitle at a time."
+          "rateWarningBody": "Si usas una clave API gratuita, Gemini Pro y los modelos Gemini 4 de pago (Neon/Carbon) requieren facturación o pueden activar límites de cuota (HTTP 429). Para claves gratuitas, usa Gemini 3.5 Flash-Lite, Gemini 3.8 Flash o Gemini 4 Hydrogen."
         },
         "keyRotation": {
           "label": "Enable Gemini API key rotation",
@@ -1446,7 +1446,7 @@
         },
         "thinking": {
           "label": "Esfuerzo de pensamiento (nivel de razonamiento)",
-          "description": "-1 = dinámico / medio (por defecto en 3.5 Flash), 0 = mínimo / desactivado (Lite) o personalizado (bajo / medio / alto)."
+          "description": "-1 = dinámico / medio (por defecto en Gemini 4 y Flash), 0 = mínimo / bajo (Lite) o personalizado (bajo / medio / alto)."
         },
         "temperature": {
           "label": "Temperatura (creatividad)",

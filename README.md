@@ -48,7 +48,7 @@ Configure, install, and start translating subtitles in Stremio or Nuvio!
 |----------|------------|
 | **Languages** | 197 supported languages (433 for translation) |
 | **Subtitle Sources** | OpenSubtitles, SubDL, SubSource, Wyzie, Stremio Community, Subs.ro |
-| **AI Translation** | 10+ providers: Gemini 3.x, OpenAI, Claude, DeepL, DeepSeek, Grok, Mistral, OpenRouter, Cloudflare, Custom/Local |
+| **AI Translation** | 10+ providers: Gemini 4 & 3.x, OpenAI, Claude, DeepL, DeepSeek, Grok, Mistral, OpenRouter, Cloudflare, Custom/Local |
 | **Translation Intelligence** | Smart Media Lore Glossary, Custom Terms Lock, Clean SDH/HI audio cues, CPL line balancing, Proper Nouns localization |
 | **Binge-Watching Mode** | Predictive background pre-translation of next episodes (0s wait time) with cross-episode season lore continuity |
 | **Smart Caching** | Shared translation database — translate once, benefit everyone |
@@ -89,7 +89,7 @@ SubMaker features built-in subtitle optimization and context awareness:
 
 | Provider | Notes |
 |----------|-------|
-| **Google Gemini** | Default, Gemini 3.x family (3.8 Flash, 3.7 Flash, 3.6 Flash, 3.5 Flash-Lite, 3.1 Flash Lite, 3.1 Pro), free tier available, key rotation supported |
+| **Google Gemini** | Default, Gemini 4 family (4 Hydrogen, 4 Neon, 4 Carbon) & Gemini 3.x (3.8 Flash, 3.6 Flash, 3.5 Flash-Lite, 3.1 Flash Lite, 3.1 Pro), free tier available, key rotation supported |
 | OpenAI | GPT models |
 | Anthropic | Claude models |
 | DeepL | Traditional translation API |

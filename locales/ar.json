@@ -1241,7 +1241,7 @@
           "betaTitle": "⚡ 2.5 Pro usage is still in Beta.",
           "betaAdvice": "If you have translation problems, use Flash-Lite.",
           "rateWarningTitle": "⚠️ Free Tier Limitation:",
-          "rateWarningBody": "If using a free API key, Gemini 2.5 Pro may trigger rate limits (HTTP 429). You'll likely only be able to translate one subtitle at a time."
+          "rateWarningBody": "إذا كنت تستخدم مفتاح API مجانياً، فإن نماذج Gemini Pro ونماذج Gemini 4 المدفوعة (Neon/Carbon) تتطلب الفوترة أو قد تتسبب في قيود الاستخدام (HTTP 429). للمفاتيح المجانية، استخدم Gemini 3.5 Flash-Lite أو Gemini 3.8 Flash أو Gemini 4 Hydrogen."
         },
         "keyRotation": {
           "label": "Enable Gemini API key rotation",

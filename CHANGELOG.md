@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file.
 
+## SubMaker v1.4.97
+
+**New Features & Improvements:**
+
+- **Google Gemini 4 Model Family Support:**
+  - Added full support for Google's next-generation **Gemini 4** lineup across the config UI, Quick Setup wizard, and backend service: **`Gemini 4 Hydrogen`** (API Free Tier eligible), **`Gemini 4 Neon`**, and **`Gemini 4 Carbon`**.
+  - Updated `GeminiService` to use the modern `thinkingLevel` API, automatic sampling omission, `65536` fallback output token limits, and native structured JSON output alongside thinking for all `gemini-4-*` models, plus hosted **Gemma 4** (`gemma-4-31b-it`, `gemma-4-26b-a4b-it`) defaults.
+  - Added free-tier / billing notice triggers for paid-only `Gemini 4 Neon` and `Gemini 4 Carbon` in addition to Pro models.
+
+- **Gemini `thinkingLevel` Validation & Effort Clamping:**
+  - Fixed potential HTTP 400 validation errors on **`Gemini 3.8 Flash`** and **`Gemini 4`** models by automatically clamping `minimal` / `thinkingBudget: 0` to `low` (the lowest supported thinking level for those models).
+  - Added `xhigh` thinking effort support for `gemini-4-hydrogen` and `gemini-4-neon`, while safely clamping `xhigh` to `high` on `gemini-4-carbon` and earlier models.
+
+- **Gemini Deprecations, Auto-Routing Alignment & New UI Default:**
+  - Switched the default selected model in the config UI and Quick Setup wizard from `Gemini 3.1 Flash Lite` (retiring May 2027) to **`Gemini 3.5 Flash-Lite`**.
+  - Removed deprecated/auto-routing entries (`Gemini 2.5 Flash`, `Gemini 3.5 Flash`, `Gemini 3.7 Flash`) from the model picker while adding seamless backward-compatibility migrations for existing user configs:
+    - `gemini-4-argon` → `gemini-4-carbon`
+    - `gemini-2.5-flash` / `gemini-2.5-flash-preview-09-2025` → `gemini-3.5-flash-lite`
+    - `gemini-2.5-pro` / `gemini-2.5-pro-preview-05-06` → `gemini-3.8-flash`
+    - `gemini-3-flash-preview` / `gemini-3.7-flash` → `gemini-3.8-flash`
+    - `gemini-3.5-flash` → `gemini-3.6-flash`
+    - `gemini-3-pro-preview` / `gemini-3.8-pro` → `gemini-4-hydrogen`
+
+- **Documentation & Localization Updates:**
+  - Updated `README.md`, `CHANGELOG.md` (in-app "What's New" portal), and in-app Gemini help/warning descriptions across all 6 locales (`en`, `sq`, `es`, `pt-br`, `pt-pt`, `ar`) to reflect Gemini 4 and Gemini 3.x models.
+
 ## SubMaker v1.4.96
 
 **New Features & Improvements:**
